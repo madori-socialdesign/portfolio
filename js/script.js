@@ -70,23 +70,28 @@ $(function () {
   updateFukuokaWeather();
   setInterval(updateFukuokaWeather, 10 * 60 * 1000); // 10分ごとに更新
 
-// --- 2. ハンバーガーメニュー ---
+
+  // --- 2. ハンバーガーメニュー ---
   $('#js-hamburger').on('click', function() {
     $(this).toggleClass('is-active');
-    const isExpanded = $(this).attr('aria-expanded') === 'true';
-    $(this).attr('aria-expanded', !isExpanded);
-    $('#js-sp-menu').slideToggle();
+
+    const isExpanded = $(this).hasClass('is-active');
+
+    $(this).attr('aria-expanded', isExpanded);
+    $('#js-sp-menu').toggleClass('is-open', isExpanded);
   });
 
-  // ▼▼ ここから追加：画面リサイズ時のリセット処理 ▼▼
+  // 画面リサイズ時のリセット処理
   $(window).on('resize', function() {
-    // 画面幅が961px以上（PCサイズ）になったか判定
     if (window.matchMedia('(min-width: 961px)').matches) {
-      // ハンバーガーボタンの状態を初期化（×から三本線に戻す）
-      $('#js-hamburger').removeClass('is-active').attr('aria-expanded', 'false');
-      $('#js-sp-menu').css('display', '');
+      $('#js-hamburger')
+        .removeClass('is-active')
+        .attr('aria-expanded', 'false');
+
+      $('#js-sp-menu').removeClass('is-open');
     }
   });
+
 
   // --- 3. マウスストーカー ---
   const mouse = $("#js-mouse-stalker");
@@ -306,7 +311,6 @@ $(function () {
 
     init();
   }
-  // === 【修正ポイント1ここまで】 ==============================================
 
 
   // --- 5. Luminous (ギャラリー) ---
@@ -448,5 +452,17 @@ $(function () {
       });
     }
   });
+
+  // --- 9. Googleサイト内検索 ---
+  if (document.querySelector('.gcse-searchresults-only')) {
+    const searchEngineId = 'YOUR_SEARCH_ENGINE_ID';
+
+    const script = document.createElement('script');
+    script.src = 'https://cse.google.com/cse.js?cx='
+      + encodeURIComponent(searchEngineId);
+    script.async = true;
+
+    document.head.appendChild(script);
+  }
 
 });

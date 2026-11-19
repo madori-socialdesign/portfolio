@@ -19,6 +19,12 @@
   opacity: 0;
 }
 
+@media (max-width: 960px) {
+  .c-mouse-stalker {
+    display: none;
+  }
+}
+
 
 /* ==================================================
    ヘッダー構造
@@ -232,27 +238,63 @@
     top: 23px;
   }
 
+
   .p-global-nav__sp-wrapper {
-    z-index: 19;
-    font-size: 1.1rem;
-    top: 60px;
+    display: block;
     position: absolute;
+    z-index: 19;
+    top: 60px;
     left: 0;
-    height: 100dvh;
     width: 100%;
+    height: calc(100dvh - 60px);
+    font-size: 1.1rem;
+
     backdrop-filter: blur(12px);
-    background-image: linear-gradient(60deg, rgba(0, 60, 20, 0.75), rgba(0, 64, 90, 0.75));
+    background-image: linear-gradient(
+      60deg,
+      rgba(0, 60, 20, 0.75),
+      rgba(0, 64, 90, 0.75)
+    );
+
+    /* 開閉アニメーション */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s;
   }
 
-  .p-global-nav__sp-list {
-    display: flex;
-    flex-direction: column;
-    padding-top: 20px;
+  .p-global-nav__sp-wrapper.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
+
+
+  
+.p-global-nav__sp-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding-top: 0;
+
+  /* リストのアニメーション */
+  opacity: 0;
+  transform: translateY(15px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.p-global-nav__sp-wrapper.is-open .p-global-nav__sp-list {
+  opacity: 1;
+  transform: translateY(0);
+}
 
   .p-global-nav__sp-list li {
     text-align: center;
     height: 50px;
+    flex-shrink: 0;
   }
 
   .p-global-nav__sp-list li a {

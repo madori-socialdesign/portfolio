@@ -642,8 +642,10 @@ body.index-page {
 }
 
 .lum-lightbox-inner img {
-  max-width: 80% !important;
-  max-height: 80% !important;
+  width: auto;
+  height: auto;
+  max-width: 80vw !important;
+  max-height: 80vh !important;
   object-fit: contain;
   background-color: var(--color-white);
 }
@@ -658,7 +660,7 @@ body.index-page {
 }
 
 .lum-next-button {
-  right: 2.5px;
+  right: 0px;
 }
 
 .lum-gallery-button:after {
