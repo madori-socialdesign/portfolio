@@ -455,7 +455,7 @@ $(function () {
 
   // --- 9. Googleサイト内検索 ---
   if (document.querySelector('.gcse-searchresults-only')) {
-    const searchEngineId = 'YOUR_SEARCH_ENGINE_ID';
+    const searchEngineId = '41d282e83c52b42db';
 
     const script = document.createElement('script');
     script.src = 'https://cse.google.com/cse.js?cx='
