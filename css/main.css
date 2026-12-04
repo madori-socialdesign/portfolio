@@ -355,6 +355,9 @@ body.index-page {
 .p-about__group p {
   margin-bottom: 8px;
   text-align: justify;
+  text-align-last: left;
+  text-wrap: pretty;
+  letter-spacing: 0.02em;
 }
 
 .p-en-about__group {
@@ -363,7 +366,11 @@ body.index-page {
 
 .p-en-about__group p {
   margin-bottom: 8px;
-  text-align: left;
+  text-align: justify;
+  text-align-last: left;
+  text-wrap: pretty;
+  -webkit-hyphens: auto;
+  hyphens: auto;
   line-height: 1.75;
   letter-spacing: 0;
   font-size: 0.95rem;
