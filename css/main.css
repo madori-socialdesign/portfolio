@@ -363,7 +363,7 @@ body.index-page {
 
 .p-en-about__group p {
   margin-bottom: 8px;
-  text-align: justify;
+  text-align: left;
   line-height: 1.75;
   letter-spacing: 0;
   font-size: 0.95rem;
@@ -398,9 +398,39 @@ body.index-page {
   margin-bottom: 8px;
 }
 
+/* ABOUTページ：年号と内容の位置を揃える */
+.p-about .p-about__list li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.5em;
+  align-items: baseline;
+}
+
+.p-about__year {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.p-about__detail {
+  min-width: 0;
+}
+
+.p-about__status,
+.p-about__venue {
+  margin-inline-start: 0.5em;
+}
+
+.p-about__status {
+  white-space: nowrap;
+}
+
 @media (max-width: 428px) {
   .p-about { margin-top: 80px; }
   .p-about__content { margin-bottom: 200px; }
+
+  .p-about .p-about__list li {
+    column-gap: 1em;
+  }
 }
 
 

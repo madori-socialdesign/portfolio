@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="./css/variables.css" />
   <link rel="stylesheet" href="./css/layout.css" />
   <link rel="stylesheet" href="./css/main.css" />
@@ -31,7 +31,7 @@
 
   <header class="l-header">
     <div class="l-header__inner">
-      
+
       <h1 class="l-header__logo">
         <a href="index.html">
           <span class="l-header__logo-main">窓鳥</span>
@@ -41,22 +41,21 @@
 
       <nav class="p-global-nav" aria-label="メインナビゲーション">
         <ul class="p-global-nav__pc-list">
-          <li><a href="about.html" class="is-current">ABOUT</a></li>
+          <li><a href="about.html" class="is-current" aria-current="page">ABOUT</a></li>
           <li><a href="works.html">WORKS</a></li>
           <li><a href="photo.html">PHOTO</a></li>
           <li>
-            <a href="https://www.instagram.com/054kotak054/" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-instagram" aria-label="Instagram"></i>
+            <a href="https://www.instagram.com/054kotak054/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
             </a>
           </li>
-<!-- ナビゲーション内の検索フォーム -->
+
+          <!-- ナビゲーション内の検索フォーム -->
           <li class="p-global-nav__search">
-            <!-- action に検索結果ページのURL（またはファイル名）を指定 -->
             <form class="search-form" action="search.html" method="get">
-              <!-- name="q" はそのまま（Google検索のデフォルトクエリ名） -->
-              <input type="text" name="q" class="search-input" placeholder="Search..." required>
-              <button type="submit" class="search-button">
-                <i class="fas fa-search" aria-label="検索"></i>
+              <input type="text" name="q" class="search-input" placeholder="Search..." aria-label="サイト内検索" required>
+              <button type="submit" class="search-button" aria-label="検索">
+                <i class="fas fa-search" aria-hidden="true"></i>
               </button>
             </form>
           </li>
@@ -64,22 +63,21 @@
 
         <div id="js-sp-menu" class="p-global-nav__sp-wrapper">
           <ul class="p-global-nav__sp-list">
-            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="about.html" aria-current="page">ABOUT</a></li>
             <li><a href="works.html">WORKS</a></li>
             <li><a href="photo.html">PHOTO</a></li>
             <li>
-              <a href="https://www.instagram.com/054kotak054/" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-instagram" aria-label="Instagram"></i>
+              <a href="https://www.instagram.com/054kotak054/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
               </a>
             </li>
+
             <!-- ナビゲーション内の検索フォーム -->
             <li class="p-global-nav__search">
-              <!-- action に検索結果ページのURL（またはファイル名）を指定 -->
               <form class="search-form" action="search.html" method="get">
-                <!-- name="q" はそのまま（Google検索のデフォルトクエリ名） -->
-                <input type="text" name="q" class="search-input" placeholder="Search..." required>
-                <button type="submit" class="search-button">
-                  <i class="fas fa-search" aria-label="検索"></i>
+                <input type="text" name="q" class="search-input" placeholder="Search..." aria-label="サイト内検索" required>
+                <button type="submit" class="search-button" aria-label="検索">
+                  <i class="fas fa-search" aria-hidden="true"></i>
                 </button>
               </form>
             </li>
@@ -97,57 +95,81 @@
   </header>
 
   <main class="l-main">
-    
     <article class="p-about l-container--narrow">
       <div class="p-about__content">
-        
+
+        <!-- メインビジュアル -->
         <div class="p-about__visual u-fade-in">
-            <img src="images/about/aboutVisual02.webp">
+          <img src="images/about/aboutVisual02.webp" alt="">
         </div>
-        
+
+        <!-- 名前 -->
         <div class="p-about__name-wrap u-fade-in">
           <h2 class="p-about__name-main">Kōta</h2>
-          <!-- <p class="p-about__name-sub">Kōta</p> -->
-        </div>
-        
-        <div class="p-about__group u-fade-in">
-          <p>学部卒業制作では、ビルのガラス窓に映る空をタイムラプスで記録する《Metedscapes<span class="kerning">》</span>（2023）を制作。<br>卒業後は大学院へ進学。修了研究では、現代社会において曖昧さを再評価する概念としての「窓」として、新たな概念である“Fenestralism”を構築した。<br>現在は「窓」や「曖昧さ」を題材に写真の撮影および研究活動を行っている。</p>
         </div>
 
+        <!-- プロフィール -->
         <div class="p-about__group u-fade-in">
-          <h3>窓鳥 / MADORI について</h3>
-          <p>外界と内界をつなぐ「窓」と、空から全体を見渡す「鳥」。<br>
+          <p>
+            福岡出身。「窓」や「曖昧さ」を題材に、写真の撮影および研究活動を行っている。<br>
+            学部卒業制作では、ビルのガラス窓に映る空をタイムラプスで記録する《Mutedscapes<span class="kerning">》</span>（2023）を制作。<br>
+            卒業後は大学院へ進学。修了研究では、現代社会における曖昧さの価値を再考するため、「窓」を象徴とした新たな概念である“Fenestralism”を構築した。
+          </p>
+        </div>
+
+        <!-- 窓鳥 / MADORI について -->
+        <div class="p-about__group u-fade-in">
+          <h3>窓鳥&thinsp;/&thinsp;MADORI について</h3>
+          <p>
+            外界と内界をつなぐ「窓」と、空から全体を見渡す「鳥」。<br>
             「窓鳥（MADORI）」という名前には、ミクロとマクロの視点を行き来しながらものづくりに向き合う姿勢を込めています。<br>
-            何もない空間に「間取り」を描き出すように、写真やデザインを通じて新たな視点の枠組みを形にしていきます。</p>
+            何もない空間に「間取り」を描き出すように、写真やデザインを通じて新たな視点の枠組みを形にしていきます。
+          </p>
         </div>
 
+        <!-- 経歴 -->
         <div class="p-about__group u-fade-in">
           <h3>経歴</h3>
           <ul class="p-about__list">
-            <li>2024&emsp;&emsp;九州産業大学&thinsp;芸術学部&thinsp;ソーシャルデザイン学科&nbsp;&nbsp;卒業</li>
-            <li>2026&emsp;&emsp;九州産業大学大学院&thinsp;芸術研究科&thinsp;造形表現専攻&nbsp;&nbsp;修了</li>
+            <li>
+              <span class="p-about__year">2024</span>
+              <span class="p-about__detail">九州産業大学&thinsp;芸術学部&thinsp;ソーシャルデザイン学科<span class="p-about__status">卒業</span></span>
+            </li>
+            <li>
+              <span class="p-about__year">2026</span>
+              <span class="p-about__detail">九州産業大学大学院&thinsp;芸術研究科&thinsp;造形表現専攻<span class="p-about__status">修了</span></span>
+            </li>
           </ul>
         </div>
 
-<!--      <div class="p-about__group u-fade-in"> 
-          <h3>スキル</h3>
-          <ul class="p-about__list p-about__list--muted">
-            <li><strong>Adobe：</strong>Illustrator,&nbsp;Photoshop,&nbsp;Lightroom&thinsp;Classic</li>
-            <li><strong>Web：</strong>HTML,&nbsp;CSS</li>
+        <!-- 展示 -->
+        <div class="p-about__group u-fade-in">
+          <h3>展示</h3>
+          <ul class="p-about__list">
+            <li>
+              <span class="p-about__year">2026</span>
+              <span class="p-about__detail">fenestra&thinsp;—&thinsp;ゆるく、つながること<span class="p-about__venue">（福岡市東図書館）</span></span>
+            </li>
           </ul>
         </div>
--->
 
-        <div class="p-en-about__group u-fade-in">
-          <p>Born in Fukuoka. For his undergraduate graduation project, he created "Mutedscapes"&thinsp;(2023), a time-lapse recording of the sky reflected in building glass windows. He then pursued graduate studies, where his master's research established "<i>Fenestralism</i>"&thinsp;(2026)&thinsp;—&thinsp;a new concept that reevaluates the idea of "windows" as a way to embrace ambiguity in modern society. Currently, he is actively engaged in photography and research centered on the themes of "windows" and "ambiguity."</p>
+        <!-- 英文プロフィール -->
+        <div class="p-en-about__group u-fade-in" lang="en">
+          <h3>Biography</h3>
+          <p>
+            Born in Fukuoka, he is engaged in photography and research centered on the themes of "windows" and "ambiguity."<br>
+            For his undergraduate graduation project, he created "Mutedscapes" (2023), a time-lapse recording of the sky reflected in building glass windows.<br>
+            He then pursued graduate studies, where his master's research established "<i>Fenestralism</i>" (2026)&thinsp;—&thinsp;a new concept that takes the window as a symbol through which to reconsider the value of ambiguity in contemporary society.
+          </p>
+        </div>
+
       </div>
     </article>
-
   </main>
 
   <div class="wrapper">
     <footer>
-      <p>&copy;2026&nbsp;窓鳥&thinsp;/&thinsp;MADORI</p>
+      <p>&copy; 2026&nbsp;窓鳥&thinsp;/&thinsp;MADORI</p>
     </footer>
   </div>
 
