@@ -465,4 +465,24 @@ $(function () {
     document.head.appendChild(script);
   }
 
+// --- PHOTOページの読み込み完了後にフェードイン ---
+  const gallery = document.querySelector('.p-gallery__grid');
+
+  if (gallery) {
+    const images = Array.from(gallery.querySelectorAll('img'));
+
+    Promise.all(images.map(img => {
+      if (img.complete) {
+        return Promise.resolve();
+      }
+
+      return new Promise(resolve => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    })).then(() => {
+      gallery.classList.add('is-loaded');
+    });
+  }
+
 });

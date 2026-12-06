@@ -634,10 +634,6 @@ body.index-page {
   columns: 3;
   padding: 15px 0 0;
   margin-top: 15px;
-  opacity: 0;
-}
-
-.p-gallery__grid.is-loaded {
   animation: fadeIn 1s cubic-bezier(0.33, 1, 0.68, 1) forwards;
 }
 
@@ -715,31 +711,58 @@ body.index-page {
 }
 
 .lum-gallery-button {
+  -webkit-appearance: none;
+  appearance: none;
   width: 40px;
   height: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .lum-previous-button {
   left: 0;
+  right: auto;
 }
 
 .lum-next-button {
-  right: 0px;
+  right: 0;
+  left: auto;
 }
 
 .lum-gallery-button:after {
+  box-sizing: border-box;
   width: 20px;
   height: 20px;
   top: 50%;
-  border-color: rgba(0, 0, 0, 0.5) !important;
+  left: 50%;
+  right: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .lum-previous-button:after {
-  left: 50%;
+  border-top: 4px solid rgba(0, 0, 0, 0.5);
+  border-left: 4px solid rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .lum-next-button:after {
-  right: 50%;
+  border-top: 4px solid rgba(0, 0, 0, 0.5);
+  border-right: 4px solid rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@media (max-width: 460px) {
+  .lum-gallery-button:after {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+  }
 }
 
 /* ホバー時の矢印の色（少し濃くする） */
