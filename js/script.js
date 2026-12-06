@@ -341,11 +341,13 @@ $(function () {
         // --- 画像クリックでズーム切り替え ---
         if (img) {
           img.style.cursor = 'zoom-in';
-          img.addEventListener('click', function(e) {
+          img.onclick = function(e) {
             e.stopPropagation();
             this.classList.toggle('is-zoomed');
-            this.style.cursor = this.classList.contains('is-zoomed') ? 'zoom-out' : 'zoom-in';
-          });
+            this.style.cursor = this.classList.contains('is-zoomed')
+              ? 'zoom-out'
+              : 'zoom-in';
+          };
         }
 
         // --- フルスクリーンボタンを追加 ---
@@ -356,16 +358,34 @@ $(function () {
           fsBtn.setAttribute('aria-label', 'フルスクリーン表示に切り替え');
           fsBtn.innerHTML = '⛶'; // シンプルなアイコン文字。SVGに差し替え可
 
-          fsBtn.addEventListener('click', function(e) {
-            e.stopPropagation(); // ライトボックスが閉じないようにする
+          fsBtn.addEventListener('click', async function(e) {
+            e.stopPropagation();
 
-            if (!document.fullscreenElement) {
-              lightbox.requestFullscreen?.().catch(err => {
-                console.error('フルスクリーン化に失敗しました:', err);
-              });
-            } else {
-              document.exitFullscreen?.();
+            // 通常の全画面表示を解除
+            if (document.fullscreenElement === lightbox) {
+              await document.exitFullscreen();
+              return;
             }
+
+            // 擬似全画面表示を解除
+            if (lightbox.classList.contains('is-expanded')) {
+              lightbox.classList.remove('is-expanded');
+              return;
+            }
+
+            // 全画面表示に対応しているブラウザ
+            if (document.fullscreenEnabled &&
+                typeof lightbox.requestFullscreen === 'function') {
+              try {
+                await lightbox.requestFullscreen();
+                return;
+              } catch (err) {
+                console.warn('擬似全画面表示に切り替えます');
+              }
+            }
+
+            // iPhoneなどの非対応ブラウザ
+            lightbox.classList.add('is-expanded');
           });
 
           lightbox.appendChild(fsBtn);
@@ -373,11 +393,20 @@ $(function () {
       },
 
       onClose: function() {
-        const img = document.querySelector('.lum-lightbox-image');
-        if (img) {
-          img.classList.remove('is-zoomed');
-        }
-        // ライトボックスを閉じたらフルスクリーンも解除
+        // 擬似全画面表示を解除
+        document.querySelectorAll('.lum-lightbox.is-expanded')
+          .forEach(lightbox => {
+            lightbox.classList.remove('is-expanded');
+          });
+
+        // ズーム状態を解除
+        document.querySelectorAll('.lum-img.is-zoomed')
+          .forEach(img => {
+            img.classList.remove('is-zoomed');
+            img.style.cursor = 'zoom-in';
+          });
+
+        // 通常のフルスクリーン表示を解除
         if (document.fullscreenElement) {
           document.exitFullscreen?.();
         }
@@ -463,26 +492,6 @@ $(function () {
     script.async = true;
 
     document.head.appendChild(script);
-  }
-
-// --- PHOTOページの読み込み完了後にフェードイン ---
-  const gallery = document.querySelector('.p-gallery__grid');
-
-  if (gallery) {
-    const images = Array.from(gallery.querySelectorAll('img'));
-
-    Promise.all(images.map(img => {
-      if (img.complete) {
-        return Promise.resolve();
-      }
-
-      return new Promise(resolve => {
-        img.addEventListener('load', resolve, { once: true });
-        img.addEventListener('error', resolve, { once: true });
-      });
-    })).then(() => {
-      gallery.classList.add('is-loaded');
-    });
   }
 
 });
