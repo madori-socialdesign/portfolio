@@ -354,10 +354,9 @@ body.index-page {
 
 .p-about__group p {
   margin-bottom: 8px;
-  text-align: justify;
-  text-align-last: left;
-  text-wrap: pretty;
-  letter-spacing: 0.02em;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 1.8;
 }
 
 .p-en-about__group {
@@ -366,14 +365,14 @@ body.index-page {
 
 .p-en-about__group p {
   margin-bottom: 8px;
-  text-align: justify;
-  text-align-last: left;
-  text-wrap: pretty;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  line-height: 1.75;
+  text-align: left;
+  text-wrap: wrap;
   letter-spacing: 0;
+  word-spacing: normal;
+  line-height: 1.8;
   font-size: 0.95rem;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 
 .p-about__name-wrap {
@@ -390,7 +389,24 @@ body.index-page {
 }
 
 .p-about__name-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
   margin-bottom: 0;
+  font-weight: 400;
+}
+
+.p-about__name-ja {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.p-about__name-en {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--color-text-gray);
 }
 
 .p-about__list {
