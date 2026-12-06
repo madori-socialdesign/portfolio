@@ -632,7 +632,7 @@ body.index-page {
 
 .p-gallery__grid {
   columns: 3;
-  padding: 15px 0 0;
+  padding: 15px 0 20px;
   margin-top: 15px;
   animation: fadeIn 1s cubic-bezier(0.33, 1, 0.68, 1) forwards;
 }
