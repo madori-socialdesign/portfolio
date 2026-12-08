@@ -30,6 +30,10 @@
    ヘッダー構造
    ================================================== */
 .l-header {
+  --header-side-padding: clamp(20px, 4.2vw, 40px);
+  --hamburger-size: 44px;
+  --hamburger-line-width: 20px;
+
   z-index: 20;
   width: 100%;
   top: 0;
@@ -57,7 +61,7 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 0 40px;
+  padding: 0 var(--header-side-padding);
 }
 
 /* --- ロゴのレイアウト --- */
@@ -195,47 +199,70 @@
   }
 
   .l-header__logo {
-    margin-left: 0px;
+    margin-left: 0;
   }
 
+  /* ハンバーガーメニューボタン */
   .p-hamburger {
     display: block;
+    -webkit-appearance: none;
+    appearance: none;
     background-color: transparent;
     border: none;
     padding: 0;
-    position: absolute;  
-    cursor: pointer;  
-    top: 8px;
-    right: 20px;
-    height: 39px;
-    width: 39px;    
+    position: absolute;
+    cursor: pointer;
+    top: 50%;
+    right: calc(
+      var(--header-side-padding) -
+      (var(--hamburger-size) - var(--hamburger-line-width)) / 2
+    );
+    transform: translateY(-50%);
+    width: var(--hamburger-size);
+    height: var(--hamburger-size);
     z-index: 20;
   }
 
+  /* ハンバーガーメニューの三本線 */
   .p-hamburger__line {
     position: absolute;
-    right: 10px;
-    width: 20px;
+    left: 50%;
+    width: var(--hamburger-line-width);
     height: 1.5px;
     background-color: var(--color-black);
-    transition: ease 0.5s;
+    transform: translate(-50%, -50%);
+    transition:
+      transform 0.5s ease,
+      top 0.5s ease,
+      opacity 0.5s ease;
     display: block;
   }
 
-  .p-hamburger__line:nth-of-type(1) { top: 13px; }
-  .p-hamburger__line:nth-of-type(2) { top: 21px; }
-  .p-hamburger__line:nth-of-type(3) { top: 29px; }
-
-  .p-hamburger.is-active .p-hamburger__line:nth-of-type(1) {
-    transform: rotate(45deg);
-    top: 23px;
+  .p-hamburger__line:nth-of-type(1) {
+    top: calc(50% - 8px);
   }
+
+  .p-hamburger__line:nth-of-type(2) {
+    top: 50%;
+  }
+
+  .p-hamburger__line:nth-of-type(3) {
+    top: calc(50% + 8px);
+  }
+
+  /* メニュー開閉アニメーション */
+  .p-hamburger.is-active .p-hamburger__line:nth-of-type(1) {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
   .p-hamburger.is-active .p-hamburger__line:nth-of-type(2) {
     opacity: 0;
   }
+
   .p-hamburger.is-active .p-hamburger__line:nth-of-type(3) {
-    transform: rotate(-45deg);
-    top: 23px;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
   }
 
 

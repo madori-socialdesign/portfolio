@@ -448,7 +448,7 @@ body.index-page {
 }
 
 @media (max-width: 428px) {
-  .p-about { margin-top: 80px; }
+  .p-about { margin-top: 100px; }
   .p-about__content { margin-bottom: 200px; }
 
   .p-about .p-about__list li {
@@ -477,20 +477,16 @@ body.index-page {
   overflow: hidden;
   box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
   animation: fadeIn 2s cubic-bezier(0.33, 1, 0.68, 1) forwards;
-  transition: .2s cubic-bezier(0.5, 1, 0.89, 1);
+  transition: transform .2s cubic-bezier(0.5, 1, 0.89, 1),
+              box-shadow .2s cubic-bezier(0.5, 1, 0.89, 1);
 }
 
 .p-works__image {
   width: 100%;
   height: auto;
-  vertical-align: bottom;
+  display: block;
   padding: clamp(7px, 1vw, 12px);
   background-color: #ffffff;
-}
-
-.p-works__card:hover{
-  transform: translateY(4px);
-  box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.3);
 }
 
 .p-works__mask {
@@ -501,14 +497,24 @@ body.index-page {
   height: 100%;
   background: rgba(0, 0, 0, 0.5);
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.5s ease;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.p-works__card:hover .p-works__mask {
-  opacity: 1;
+/* ホバー可能な端末のみ */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .p-works__card:hover {
+    transform: translateY(4px);
+    box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .p-works__card:hover .p-works__mask,
+  .p-works__card:focus-visible .p-works__mask {
+    opacity: 1;
+  }
 }
 
 /* --- 追加・変更部分 --- */
@@ -553,6 +559,66 @@ body.index-page {
   .p-about__tags {
     flex-direction: column; 
     gap: 8px;               
+  }
+}
+
+
+/* ==================================================
+   Works Page（スマートフォン・タッチ操作端末向け）
+   ================================================== */
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+
+  .p-works {
+  margin-top: 100px;
+  margin-bottom: 0px;
+}
+
+  .p-works__grid {
+    row-gap: 40px;
+  }
+
+  /* 影は写真だけに適用し、タイトルを独立させる */
+  .p-works__card {
+    overflow: visible;
+    box-shadow: none;
+    transition: none;
+  }
+
+  .p-works__image {
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  /* マスクを写真の下の通常のキャプションに変更 */
+  .p-works__mask {
+    position: static;
+    width: 100%;
+    height: auto;
+    background: none;
+    opacity: 1;
+    display: block;
+    transition: none;
+    margin-top: 12px;
+  }
+
+  .p-works__caption {
+    width: 100%;
+    padding: 0;
+    gap: 0;
+    text-align: left;
+    color: #505050;
+  }
+
+  .p-works__title {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .p-works__subtitle,
+  .p-works__category {
+    display: none;
   }
 }
 
