@@ -354,7 +354,9 @@ body.index-page {
 
 .p-about__group p {
   margin-bottom: 8px;
-  text-align: justify;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 1.8;
 }
 
 .p-en-about__group {
@@ -363,10 +365,14 @@ body.index-page {
 
 .p-en-about__group p {
   margin-bottom: 8px;
-  text-align: justify;
-  line-height: 1.75;
+  text-align: left;
+  text-wrap: wrap;
   letter-spacing: 0;
+  word-spacing: normal;
+  line-height: 1.8;
   font-size: 0.95rem;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 
 .p-about__name-wrap {
@@ -383,7 +389,24 @@ body.index-page {
 }
 
 .p-about__name-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
   margin-bottom: 0;
+  font-weight: 400;
+}
+
+.p-about__name-ja {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.p-about__name-en {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--color-text-gray);
 }
 
 .p-about__list {
@@ -398,9 +421,39 @@ body.index-page {
   margin-bottom: 8px;
 }
 
+/* ABOUTページ：年号と内容の位置を揃える */
+.p-about .p-about__list li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.5em;
+  align-items: baseline;
+}
+
+.p-about__year {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.p-about__detail {
+  min-width: 0;
+}
+
+.p-about__status,
+.p-about__venue {
+  margin-inline-start: 0.5em;
+}
+
+.p-about__status {
+  white-space: nowrap;
+}
+
 @media (max-width: 428px) {
-  .p-about { margin-top: 80px; }
+  .p-about { margin-top: 100px; }
   .p-about__content { margin-bottom: 200px; }
+
+  .p-about .p-about__list li {
+    column-gap: 1em;
+  }
 }
 
 
@@ -424,20 +477,16 @@ body.index-page {
   overflow: hidden;
   box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
   animation: fadeIn 2s cubic-bezier(0.33, 1, 0.68, 1) forwards;
-  transition: .2s cubic-bezier(0.5, 1, 0.89, 1);
+  transition: transform .2s cubic-bezier(0.5, 1, 0.89, 1),
+              box-shadow .2s cubic-bezier(0.5, 1, 0.89, 1);
 }
 
 .p-works__image {
   width: 100%;
   height: auto;
-  vertical-align: bottom;
+  display: block;
   padding: clamp(7px, 1vw, 12px);
   background-color: #ffffff;
-}
-
-.p-works__card:hover{
-  transform: translateY(4px);
-  box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.3);
 }
 
 .p-works__mask {
@@ -448,14 +497,24 @@ body.index-page {
   height: 100%;
   background: rgba(0, 0, 0, 0.5);
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.5s ease;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.p-works__card:hover .p-works__mask {
-  opacity: 1;
+/* ホバー可能な端末のみ */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .p-works__card:hover {
+    transform: translateY(4px);
+    box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .p-works__card:hover .p-works__mask,
+  .p-works__card:focus-visible .p-works__mask {
+    opacity: 1;
+  }
 }
 
 /* --- 追加・変更部分 --- */
@@ -500,6 +559,66 @@ body.index-page {
   .p-about__tags {
     flex-direction: column; 
     gap: 8px;               
+  }
+}
+
+
+/* ==================================================
+   Works Page（スマートフォン・タッチ操作端末向け）
+   ================================================== */
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+
+  .p-works {
+  margin-top: 100px;
+  margin-bottom: 0px;
+}
+
+  .p-works__grid {
+    row-gap: 40px;
+  }
+
+  /* 影は写真だけに適用し、タイトルを独立させる */
+  .p-works__card {
+    overflow: visible;
+    box-shadow: none;
+    transition: none;
+  }
+
+  .p-works__image {
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  /* マスクを写真の下の通常のキャプションに変更 */
+  .p-works__mask {
+    position: static;
+    width: 100%;
+    height: auto;
+    background: none;
+    opacity: 1;
+    display: block;
+    transition: none;
+    margin-top: 12px;
+  }
+
+  .p-works__caption {
+    width: 100%;
+    padding: 0;
+    gap: 0;
+    text-align: left;
+    color: #505050;
+  }
+
+  .p-works__title {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .p-works__subtitle,
+  .p-works__category {
+    display: none;
   }
 }
 
@@ -579,23 +698,30 @@ body.index-page {
 
 .p-gallery__grid {
   columns: 3;
-  padding: 15px 0 0;
+  padding: 15px 0 20px;
   margin-top: 15px;
+  animation: fadeIn 1s cubic-bezier(0.33, 1, 0.68, 1) forwards;
 }
 
 .p-gallery__grid li {
   margin-bottom: 15px;
+  break-inside: avoid;
+}
+
+.p-gallery__grid li a {
+  display: block;
 }
 
 .p-gallery__grid img {
+  display: block;
   width: 100%;
   height: auto;
-  vertical-align: bottom;
   padding: clamp(7px, 1vw, 12px);
   background-color: #ffffff;
   box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
-  animation: fadeIn 2s cubic-bezier(0.33, 1, 0.68, 1) forwards;
-  transition: .2s cubic-bezier(0.5, 1, 0.89, 1);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .p-gallery__grid img:hover {
@@ -631,49 +757,108 @@ body.index-page {
 /* --- Lightbox 全体の設定 --- */
 .lum-lightbox {
   background-color: rgba(255, 255, 255, 0.95);
+  z-index: 1000;
 }
 
-.lum-lightbox.lum-open {
-  margin-top: 0%;
+.lum-lightbox-inner {
+  margin-top: 0;
 }
 
-.lum-lightbox-inner{
-  margin-top: 5%;
+/* 写真を常に中央に配置 */
+.lum-lightbox-image-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden;
+}
+
+.lum-lightbox-position-helper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
 }
 
 .lum-lightbox-inner img {
-  max-width: 80% !important;
-  max-height: 80% !important;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 80vw !important;
+  max-height: 80vh !important;
+  max-height: 80dvh !important;
   object-fit: contain;
   background-color: var(--color-white);
 }
 
+.lum-lightbox-caption {
+  position: static;
+}
+
+/* 拡大・縮小アニメーションのみ解除 */
+.lum-lightbox.lum-opening .lum-lightbox-inner,
+.lum-lightbox.lum-closing .lum-lightbox-inner {
+  animation: none;
+}
+
 .lum-gallery-button {
+  -webkit-appearance: none;
+  appearance: none;
   width: 40px;
   height: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .lum-previous-button {
   left: 0;
+  right: auto;
 }
 
 .lum-next-button {
-  right: 2.5px;
+  right: 0;
+  left: auto;
 }
 
 .lum-gallery-button:after {
+  box-sizing: border-box;
   width: 20px;
   height: 20px;
   top: 50%;
-  border-color: rgba(0, 0, 0, 0.5) !important;
+  left: 50%;
+  right: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .lum-previous-button:after {
-  left: 50%;
+  border-top: 4px solid rgba(0, 0, 0, 0.5);
+  border-left: 4px solid rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .lum-next-button:after {
-  right: 50%;
+  border-top: 4px solid rgba(0, 0, 0, 0.5);
+  border-right: 4px solid rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@media (max-width: 460px) {
+  .lum-gallery-button:after {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+  }
 }
 
 /* ホバー時の矢印の色（少し濃くする） */
@@ -720,6 +905,16 @@ body.index-page {
   color: rgb(0, 0, 0);
 }
 
+/* --- 擬似全画面表示 --- */
+.lum-lightbox.is-expanded {
+  background-color: #ffffff;
+}
+
+.lum-lightbox.is-expanded .lum-img {
+  max-width: 94vw !important;
+  max-height: 88vh !important;
+  max-height: 88dvh !important;
+}
 
 /* ==================================================
    Google プログラマブル検索エンジンのカスタマイズ
