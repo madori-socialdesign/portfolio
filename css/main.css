@@ -162,7 +162,6 @@ body.index-page {
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
-  filter: blur(1.5px);
 }
 
 
